@@ -43,8 +43,8 @@ ${formState.message}`;
           
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-bold text-accent mb-6">Get in Touch</h2>
@@ -120,7 +120,7 @@ ${formState.message}`;
                 </div>
                 <div>
                   <h3 className="font-bold text-gray-900 mb-1">Email</h3>
-                  <p className="text-gray-600">anchorfreight2020@gmail.com</p>
+                  <p className="text-gray-600 break-all">anchorfreight2020@gmail.com</p>
                 </div>
               </div>
 
@@ -138,10 +138,10 @@ ${formState.message}`;
 
           {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100"
+            className="bg-white p-5 sm:p-8 rounded-lg shadow-sm border border-gray-100"
           >
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
             <form onSubmit={handleSubmit} className="space-y-6">

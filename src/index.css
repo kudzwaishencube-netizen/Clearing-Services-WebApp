@@ -7,11 +7,11 @@
 
   --color-primary: #F37021;
   --color-primary-foreground: #FFFFFF;
-  --color-secondary: #F5F5DC;
+  --color-secondary: #dbe3e6;
   --color-secondary-foreground: #1A1A1A;
-  --color-accent: #333333;
+  --color-accent: #101b22;
   --color-background: #FFFFFF;
-  --color-surface: #F9F9F9;
+  --color-surface: #f2f4f4;
 }
 
 body {
@@ -23,3 +23,49 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
+
+.frame {width: min(88%, 1280px); margin-inline: auto}
+.mast {display:flex; flex-direction:column; min-height:clamp(660px, 89svh, 950px)}
+.mast::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#07141bf5, #081620ab 44%, transparent 95%),
+    linear-gradient(#08141b91, transparent 40%, #08141bd9);
+}
+.label {
+  display:flex; align-items:center; gap:12px; font-size:clamp(10px,1vw,12px);
+  text-transform:uppercase; font-weight:700; letter-spacing:.16em;
+}
+.label::before {content:""; width:36px; height:3px; background:var(--color-primary)}
+.mast h1 {font-size:clamp(36px, 7.65vw, 108px); line-height:.99; font-weight:700; letter-spacing:-.068em; margin:26px 0}
+.mast h1 span {color:#ff8239}
+.action {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px;
+  border-radius:6px; padding:16px 23px; font-size:15px; font-weight:700;
+  background:#ff8036; color:#0a161e; transition:background .2s, transform .2s;
+}
+.outline-action {background:#101b2266; color:white; border:1px solid #ffffff88}
+.action:hover {background:#ffa369; transform:translateY(-2px)}
+.outline-action:hover {background:#101b22}
+nav .action {padding:12px 19px; font-size:14px}
+nav a:not(.action):hover {color:#ff914a}
+main section {scroll-margin-top:84px}
+main section h2 {font-size:clamp(34px,4vw,56px); line-height:1.1; font-weight:700; letter-spacing:-.05em}
+@media (max-width:640px) {
+  .mast {min-height: min(92svh,790px)}
+  .mast h1 {font-size:11.7vw}
+  .mast::before {background:linear-gradient(#06121cbd,#08121b88,#07151bf5)}
+  .intro .action {padding:14px 12px; gap:6px; flex:auto; font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .intro {animation:arrive .55s ease-out}
+  @keyframes arrive {from {opacity:0;transform:translateY(14px)}}
+}
+
+.inventory-form label {display:block;font-weight:600;font-size:.9rem;min-width:0}
+.inventory-form :is(input,textarea,select) {
+  display:block;width:100%;margin-top:.35rem;padding:.7rem;border:1px solid #c4cdd1;
+  border-radius:.4rem;font-weight:400;font-size:1rem;
+}
+.inventory-form input::file-selector-button {color:#a43f04;cursor:pointer;font-weight:bold;margin-right:.5rem}
+.inventory-form button:disabled {opacity:.55;cursor:wait}

@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
@@ -23,6 +24,7 @@ function MainSite() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <Router>
       <div className="min-h-screen bg-white font-sans">
         <Header />
@@ -35,5 +37,6 @@ export default function App() {
         <Footer />
       </div>
     </Router>
+    </MotionConfig>
   );
 }
