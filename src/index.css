@@ -61,3 +61,11 @@ main section h2 {font-size:clamp(34px,4vw,56px); line-height:1.1; font-weight:70
   .intro {animation:arrive .55s ease-out}
   @keyframes arrive {from {opacity:0;transform:translateY(14px)}}
 }
+
+.inventory-form label {display:block;font-weight:600;font-size:.9rem;min-width:0}
+.inventory-form :is(input,textarea,select) {
+  display:block;width:100%;margin-top:.35rem;padding:.7rem;border:1px solid #c4cdd1;
+  border-radius:.4rem;font-weight:400;font-size:1rem;
+}
+.inventory-form input::file-selector-button {color:#a43f04;cursor:pointer;font-weight:bold;margin-right:.5rem}
+.inventory-form button:disabled {opacity:.55;cursor:wait}

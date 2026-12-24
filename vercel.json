@@ -1,12 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/api/vehicles/:id",
-      "destination": "/api/vehicles?id=:id"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
-  ]
-}
+{ "rewrites": [{ "source": "/admin", "destination": "/index.html" }] }
