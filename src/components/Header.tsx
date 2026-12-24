@@ -1,113 +1,38 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'motion/react';
-import { Menu, X, Anchor } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Menu, X, Anchor, ArrowUpRight } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { useMotionValueEvent, useScroll } from 'motion/react';
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const admin = useLocation().pathname === '/admin';
   const { scrollY } = useScroll();
-  const location = useLocation();
-  const isAdmin = location.pathname === '/admin';
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50);
-  });
-
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/#services' },
-    { name: 'Inventory', href: '/#inventory' },
-    { name: 'Contact', href: '/#contact' },
-  ];
-
-  const headerBg = isAdmin || isScrolled ? 'bg-white shadow-sm py-3' : 'bg-transparent py-6';
-  const textColor = isAdmin || isScrolled ? 'text-gray-900' : 'text-white';
-  const logoBg = isAdmin || isScrolled ? 'bg-primary text-white' : 'bg-white text-primary';
+  useMotionValueEvent(scrollY, 'change', y => setScrolled(y > 32));
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerBg}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className={`p-2 rounded-lg transition-colors ${logoBg}`}>
-              <Anchor className="w-6 h-6" />
-            </div>
-            <span className={`text-xl font-bold tracking-tight transition-colors ${textColor}`}>
-              ANCHOR<span className="text-primary">FREIGHT</span>
-            </span>
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`text-sm font-medium hover:text-primary transition-colors ${
-                  isAdmin || isScrolled ? 'text-gray-700' : 'text-white/90 hover:text-white'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-            <Link
-              to="/admin"
-              className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
-                isAdmin || isScrolled 
-                  ? 'bg-primary text-white hover:bg-orange-600' 
-                  : 'bg-white text-primary hover:bg-gray-100'
-              }`}
-            >
-              {isAdmin ? 'Public Site' : 'Staff Login'}
-            </Link>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 text-gray-600"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className={`w-6 h-6 ${isScrolled ? 'text-gray-900' : 'text-white'}`} />
-            ) : (
-              <Menu className={`w-6 h-6 ${isScrolled ? 'text-gray-900' : 'text-white'}`} />
-            )}
-          </button>
-        </div>
+    <header className={'fixed inset-x-0 top-0 z-50 text-white transition-colors border-b border-white/20 ' +
+      (admin || open || scrolled ? 'bg-accent' : '')}
+      onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
+      <div className="frame h-18 lg:h-21 flex justify-between items-center">
+        <a href="/" className="flex gap-2 items-center font-extrabold text-xl tracking-tight">
+          <Anchor className="text-primary" size={34} strokeWidth={2.5}/>
+          <span>ANCHOR<span className="text-primary">FREIGHT</span></span>
+        </a>
+        <button aria-label="Toggle navigation" aria-expanded={open} aria-controls="nav"
+          className="p-2 lg:hidden" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+        <nav id="nav" onClick={() => setOpen(false)}
+          className={'max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:bg-accent max-lg:p-6 max-lg:flex-col flex items-center gap-6 lg:gap-9 font-medium text-sm ' + (open ? '' : 'max-lg:hidden')}>
+          <a href="/">Home</a>
+          <a href="/#services">Services</a>
+          <a href="/#inventory">Vehicles</a>
+          <a href="/#contact">Contact</a>
+          <a href={admin ? '/' : '/admin'}>{admin ? 'Public site' : 'Staff login'}</a>
+          <a className="action" href="https://wa.me/263712510721" target="_blank" rel="noopener noreferrer">
+            WhatsApp us <ArrowUpRight size={18}/>
+          </a>
+        </nav>
       </div>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="absolute top-full left-0 right-0 bg-white shadow-lg border-t border-gray-100 p-4 md:hidden"
-        >
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-gray-700 font-medium hover:text-primary py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
-            <Link
-              to="/admin"
-              className="bg-primary text-white text-center py-3 rounded-lg font-bold"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {isAdmin ? 'Public Site' : 'Staff Login'}
-            </Link>
-          </div>
-        </motion.div>
-      )}
     </header>
   );
 }

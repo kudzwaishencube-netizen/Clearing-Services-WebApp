@@ -40,30 +40,30 @@ export default function Inventory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="mb-8">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-3xl md:text-4xl font-bold text-accent mb-4"
           >
-            Vehicle Inventory
+            Vehicles for import
           </motion.h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg">
-            Browse our selection of quality imported vehicles. Select a category below and inquire directly on WhatsApp for full pricing, availability, and import duty details.
+          <p className="text-gray-600 max-w-2xl text-base md:text-lg">
+            Choose a vehicle to ask about pricing, availability and import duty on WhatsApp.
           </p>
         </div>
 
         {/* Category Filters */}
-        <div className="flex gap-4 mb-12 justify-center items-center">
+        <div className="flex gap-4 mb-8 justify-start items-center">
           <div className="flex items-center gap-2 bg-white p-2 rounded-2xl shadow-xs border border-gray-100">
             <Filter className="w-5 h-5 text-primary ml-2 hidden sm:block" />
             <div className="flex gap-1 flex-wrap justify-center">
               {VEHICLE_TYPES.map((type) => (
                 <button
-                  key={type}
+                  key={type} aria-pressed={selectedType === type}
                   onClick={() => setSelectedType(type)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+                  className={`px-3 py-2 rounded-md text-sm font-semibold transition-all ${
                     selectedType === type
                       ? 'bg-primary text-white shadow-xs'
                       : 'text-gray-600 hover:bg-gray-100'
@@ -98,12 +98,13 @@ export default function Inventory() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.2 } }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-100 group flex flex-col justify-between"
+                  className="bg-white rounded-lg shadow-xs overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-100 group flex flex-col justify-between"
                 >
                   <div>
                     {/* Vehicle Image with Type Badge */}
-                    <div className="relative h-56 overflow-hidden bg-gray-100">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                       <img
+                        loading="lazy"
                         src={car.image}
                         alt={`${car.make} ${car.model}`}
                         className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
@@ -131,10 +132,10 @@ export default function Inventory() {
                       href={generateWhatsAppLink(`${car.year} ${car.make} ${car.model}`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center w-full gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3.5 px-4 rounded-xl transition-colors duration-300 shadow-sm"
+                      className="flex items-center justify-center w-full gap-2 bg-accent hover:bg-[#12634c] text-white font-bold py-3.5 px-4 rounded-md transition-colors duration-300 shadow-sm"
                     >
                       <MessageCircle className="w-5 h-5" />
-                      Inquire for Price & Details
+                      Ask on WhatsApp
                     </a>
                   </div>
                 </motion.div>
@@ -150,7 +151,7 @@ export default function Inventory() {
             <p className="text-gray-400 text-sm mt-1">Try selecting a different filter or check back soon.</p>
             <button 
               onClick={() => setSelectedType('All')}
-              className="mt-4 px-4 py-2 rounded-xl bg-orange-50 text-primary font-bold text-sm hover:bg-orange-100 transition-colors"
+              className="mt-4 px-3 py-2 rounded-md bg-orange-50 text-primary font-bold text-sm hover:bg-orange-100 transition-colors"
             >
               Show All Vehicles
             </button>
