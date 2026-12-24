@@ -1,13 +1,18 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_INVENTORY_URL;
-const key = import.meta.env.VITE_INVENTORY_PUBLISHABLE_KEY;
-const email = import.meta.env.VITE_STAFF_EMAIL;
+const url = import.meta.env.VITE_INVENTORY_URL || 'https://blsxxzjjhycxomnbveki.supabase.co';
+const key = import.meta.env.VITE_INVENTORY_PUBLISHABLE_KEY || 'sb_publishable_pOd3mPeGqAgZn-WJz6PMTw_b33v7hVc';
+// Reserved domain for internal Auth aliases. Staff access is granted by UUID only.
+function staffAlias(username: string) {
+  const name = username.trim().toLowerCase();
+  if (!/^[a-z0-9_]{3,40}$/.test(name)) throw new Error('Check your username and password.');
+  return name + '@staff.example.com';
+}
 const client = url && key ? createClient(url, key, {
   auth: { storage: window.sessionStorage, detectSessionInUrl: false },
 }) : null;
 
-export const configured = Boolean(client && email);
+export const configured = Boolean(client);
 export const categories = ['Sedan', 'SUV', 'Truck', 'Hatchback', 'Van', 'Other'];
 export type Listing = {
   make: string; model: string; year: number; type: string; price: number; specs: string;
@@ -21,10 +26,10 @@ function db() {
 const bucket = () => db().storage.from('vehicle-photos');
 
 export const inventoryService = {
-  async login(password: string) {
+  async login(username: string, password: string) {
     if (!configured) throw new Error('Staff login is awaiting setup.');
-    const { data, error } = await db().auth.signInWithPassword({ email, password });
-    if (error || !data.user) throw new Error('Could not sign in. Check your password and try again.');
+    const { data, error } = await db().auth.signInWithPassword({ email: staffAlias(username), password });
+    if (error || !data.user) throw new Error('Could not sign in. Check your username and password and try again.');
     try {
       const result = await db().from('inventory_staff').select('user_id')
         .eq('user_id', data.user.id).maybeSingle();

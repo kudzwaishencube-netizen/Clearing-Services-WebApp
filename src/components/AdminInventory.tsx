@@ -54,7 +54,7 @@ export default function AdminInventory() {
     const field = (key: string) => String(data.get(key) ?? '').trim();
     run(async () => {
       if (!staff) {
-        await inventoryService.login(String(data.get('password')));
+        await inventoryService.login(field('username'), String(data.get('password')));
         form.reset();
         setStaff(true);
         await refresh();
@@ -77,6 +77,7 @@ export default function AdminInventory() {
     {!staff ? <form onSubmit={submit} className="inventory-form mx-auto max-w-sm bg-white rounded-xl shadow-sm p-7 space-y-5">
       <h1 className="text-3xl font-bold">Staff login</h1>
       {configured ? <>
+        <label>Username<input required name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={40}/></label>
         <label>Password<input required type="password" name="password" autoComplete="current-password"/></label>
         {notice}
         <button className="action w-full" disabled={busy}>Access dashboard</button>
